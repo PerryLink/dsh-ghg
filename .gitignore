@@ -6,3 +6,4 @@ fixtures/input/
 *.tgz
 .env
 *.pem
+.tmp/
