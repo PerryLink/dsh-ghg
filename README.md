@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-ghg-hero-zh-light.webp" width="100%" alt="dsh-ghg 开头横幅：左侧标题与两行价值句；右侧是 2026 年 12 个月电费柱状图（合计 1,410,000 kWh）逐月折算，公式 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e，并标出 12/12 覆盖、逐行复算 12/12 零差异，以及 3 sheet 底稿与 4 sheet ESRS E1 包">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-zh-light.webp" width="100%" alt="dsh-ghg 开头横幅：左侧标题与两行价值句；右侧是 2026 年 12 个月电费柱状图（合计 1,410,000 kWh）逐月折算，公式 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e，并标出 12/12 覆盖、逐行复算 12/12 零差异，以及 3 sheet 底稿与 4 sheet ESRS E1 包">
 </picture>
 
 # dsh-ghg
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-ghg
 > 我有一份全年电费台账，帮我折算成范围二排放，逐行复算后导出底稿和 ESRS E1 摘要。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="dsh-ghg 结构图（月度结账记分台）：左侧 2026 年 12 行月度台账逐月列 kWh 与 tCO2e（合计 804.123），按 kWh × 0.5703 ÷ 1000 折算；右侧为因子卡（R0 match_factor / R1 factor_import）、verify_row 状态门（calculated → verified，零差异才通过，不一致保留 line_id 并报 E_GHG_RECALC_MISMATCH）与 2026-12 的三个导出物（3 sheet 底稿、4 sheet 部分 ESRS E1 包、Scope 2 CSV）；底部两条边界：本地写边界与只读 coverage / Scope 3 读数">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="dsh-ghg 结构图（月度结账记分台）：左侧 2026 年 12 行月度台账逐月列 kWh 与 tCO2e（合计 804.123），按 kWh × 0.5703 ÷ 1000 折算；右侧为因子卡（R0 match_factor / R1 factor_import）、verify_row 状态门（calculated → verified，零差异才通过，不一致保留 line_id 并报 E_GHG_RECALC_MISMATCH）与 2026-12 的三个导出物（3 sheet 底稿、4 sheet 部分 ESRS E1 包、Scope 2 CSV）；底部两条边界：本地写边界与只读 coverage / Scope 3 读数">
 </picture>
 
 ## 三步上手
@@ -145,11 +145,11 @@ R0 = 只读；R1 = 只写本机 storage 与 `exports/`，从不联网。
 |---|---|---|---|---|---|---|
 | SKU-02-A01 | 电费活动行（30 行） | 30/30 | 30 | true | public/synthetic | false |
 
-![dsh-ghg quickstart 真实运行输出：12 个月 1,410,000 kWh → 804.123 tCO2e，逐行复算 0 差异](docs/assets/quickstart.png)
+![dsh-ghg quickstart 真实运行输出：12 个月 1,410,000 kWh → 804.123 tCO2e，逐行复算 0 差异](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/quickstart.png)
 
 *截图是 `node samples/quickstart/run.mjs --check` 的真实捕获（2026-11-02），内容与金标一致；公开 MIT 日粒度样例在 `fixtures/public/mit/energy_daily.csv`（含 `SOURCE.md` 与上游 `LICENSE`）。*
 
-![dsh-ghg quickstart 真实运行输出：12 个月 1,410,000 kWh → 804.123 tCO2e，逐行复算 0 差异](docs/assets/dsh-ghg-demo.gif)
+![dsh-ghg quickstart 真实运行输出：12 个月 1,410,000 kWh → 804.123 tCO2e，逐行复算 0 差异](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
 *同一段真实运行的动图版本。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="dsh-ghg hero: title and value lines on the left; on the right, a 12-month 2026 electricity chart (1,410,000 kWh) with the equation 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, 12/12 month coverage, 12/12 zero-diff verification, and the 3-sheet workpaper plus 4-sheet ESRS E1 pack">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="dsh-ghg hero: title and value lines on the left; on the right, a 12-month 2026 electricity chart (1,410,000 kWh) with the equation 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, 12/12 month coverage, 12/12 zero-diff verification, and the 3-sheet workpaper plus 4-sheet ESRS E1 pack">
 </picture>
 
 # dsh-ghg
@@ -49,8 +49,8 @@ Inside DSH you can simply say:
 > I have a year of electricity bills; convert them to Scope 2 emissions, recalculate every line, and export the workpaper plus an ESRS E1 summary.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="dsh-ghg structure (monthly close ledger board): a twelve-row 2026 ledger listing each month's kWh and tCO2e (804.123 total) at kWh × 0.5703 ÷ 1000; the right column holds the factor card (R0 match_factor / R1 factor_import), the verify_row state gate (calculated → verified only at zero diff, otherwise E_GHG_RECALC_MISMATCH with line_id), and three 2026-12 exports (3-sheet workpaper, 4-sheet partial ESRS E1 pack, Scope 2 CSV); two boundary rails close the board: local-write limit and read-only coverage / Scope 3 meters">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="dsh-ghg structure (monthly close ledger board): a twelve-row 2026 ledger listing each month's kWh and tCO2e (804.123 total) at kWh × 0.5703 ÷ 1000; the right column holds the factor card (R0 match_factor / R1 factor_import), the verify_row state gate (calculated → verified only at zero diff, otherwise E_GHG_RECALC_MISMATCH with line_id), and three 2026-12 exports (3-sheet workpaper, 4-sheet partial ESRS E1 pack, Scope 2 CSV); two boundary rails close the board: local-write limit and read-only coverage / Scope 3 meters">
 </picture>
 
 ## Three-step setup
@@ -145,11 +145,11 @@ Acceptance is recorded in `ACCEPTANCE.csv`: 11 public/synthetic checks, all `pas
 |---|---|---|---|---|---|---|
 | SKU-02-A01 | electricity activity rows (30) | 30/30 | 30 | true | public/synthetic | false |
 
-![dsh-ghg real quickstart output: 12 months, 1,410,000 kWh → 804.123 tCO2e, zero recalculation diff](docs/assets/quickstart.png)
+![dsh-ghg real quickstart output: 12 months, 1,410,000 kWh → 804.123 tCO2e, zero recalculation diff](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/quickstart.png)
 
 *The screenshot is the real capture of `node samples/quickstart/run.mjs --check` (2026-11-02) and matches the golden file; the public MIT daily sample lives in `fixtures/public/mit/energy_daily.csv` (with `SOURCE.md` and the upstream `LICENSE`).*
 
-![dsh-ghg real quickstart output: 12 months, 1,410,000 kWh → 804.123 tCO2e, zero recalculation diff](docs/assets/dsh-ghg-demo.gif)
+![dsh-ghg real quickstart output: 12 months, 1,410,000 kWh → 804.123 tCO2e, zero recalculation diff](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
 *The animated version of the same run.*
 

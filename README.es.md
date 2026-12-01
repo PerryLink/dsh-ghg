@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="Hero de dsh-ghg: título y frases de valor a la izquierda; a la derecha, un gráfico de los 12 meses de 2026 (1,410,000 kWh) con la ecuación 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, cobertura 12/12, verificación sin diferencias 12/12 y el papel de trabajo de 3 hojas más el paquete parcial ESRS E1 de 4 hojas">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="Hero de dsh-ghg: título y frases de valor a la izquierda; a la derecha, un gráfico de los 12 meses de 2026 (1,410,000 kWh) con la ecuación 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, cobertura 12/12, verificación sin diferencias 12/12 y el papel de trabajo de 3 hojas más el paquete parcial ESRS E1 de 4 hojas">
 </picture>
 
 # dsh-ghg
@@ -49,8 +49,8 @@ Dentro de DSH basta con decir:
 > Tengo un año de facturas eléctricas; conviértelas a emisiones de alcance 2, recalcula cada línea y exporta el papel de trabajo y un resumen ESRS E1.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="Estructura de dsh-ghg (tablero de cierre mensual): un libro de 12 filas para 2026 con kWh y tCO2e por mes (total 804.123) calculados como kWh × 0.5703 ÷ 1000; la columna derecha reúne la tarjeta de factor (R0 match_factor / R1 factor_import), la puerta de estado verify_row (calculated → verified solo con diferencia cero; si no, E_GHG_RECALC_MISMATCH con line_id) y tres exportaciones de 2026-12 (papel de trabajo de 3 hojas, paquete parcial ESRS E1 de 4 hojas y CSV de alcance 2); dos raíles de frontera cierran el tablero: escritura local y medidores de solo lectura de cobertura y alcance 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="Estructura de dsh-ghg (tablero de cierre mensual): un libro de 12 filas para 2026 con kWh y tCO2e por mes (total 804.123) calculados como kWh × 0.5703 ÷ 1000; la columna derecha reúne la tarjeta de factor (R0 match_factor / R1 factor_import), la puerta de estado verify_row (calculated → verified solo con diferencia cero; si no, E_GHG_RECALC_MISMATCH con line_id) y tres exportaciones de 2026-12 (papel de trabajo de 3 hojas, paquete parcial ESRS E1 de 4 hojas y CSV de alcance 2); dos raíles de frontera cierran el tablero: escritura local y medidores de solo lectura de cobertura y alcance 3">
 </picture>
 
 ## Instalación en tres pasos
@@ -145,11 +145,11 @@ La aceptación está en `ACCEPTANCE.csv`: 11 comprobaciones públicas/sintética
 |---|---|---|---|---|---|---|
 | SKU-02-A01 | filas de actividad eléctrica (30) | 30/30 | 30 | true | public/synthetic | false |
 
-![Salida real del quickstart de dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferencia de recálculo cero](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferencia de recálculo cero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/quickstart.png)
 
 *La captura es la ejecución real de `node samples/quickstart/run.mjs --check` (2026-11-02) y coincide con el archivo dorado; la muestra pública diaria del MIT está en `fixtures/public/mit/energy_daily.csv` (con `SOURCE.md` y la `LICENSE` de origen).*
 
-![Salida real del quickstart de dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferencia de recálculo cero](docs/assets/dsh-ghg-demo.gif)
+![Salida real del quickstart de dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferencia de recálculo cero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

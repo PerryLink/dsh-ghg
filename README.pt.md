@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="Hero do dsh-ghg: título e frases de valor à esquerda; à direita, um gráfico dos 12 meses de 2026 (1,410,000 kWh) com a equação 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, cobertura 12/12, verificação sem diferenças 12/12 e o papel de trabalho de 3 folhas mais o pacote parcial ESRS E1 de 4 folhas">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="Hero do dsh-ghg: título e frases de valor à esquerda; à direita, um gráfico dos 12 meses de 2026 (1,410,000 kWh) com a equação 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, cobertura 12/12, verificação sem diferenças 12/12 e o papel de trabalho de 3 folhas mais o pacote parcial ESRS E1 de 4 folhas">
 </picture>
 
 # dsh-ghg
@@ -49,8 +49,8 @@ Dentro do DSH basta dizer:
 > Tenho um ano de contas de luz; converta para emissões de escopo 2, recalcule cada linha e exporte o papel de trabalho e um resumo ESRS E1.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ghg-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-ghg (painel de fechamento mensal): um livro de 12 linhas de 2026 com kWh e tCO2e por mês (total 804.123) calculados como kWh × 0.5703 ÷ 1000; a coluna direita traz o cartão de fator (R0 match_factor / R1 factor_import), o portão de estado verify_row (calculated → verified só com diferença zero; caso contrário, E_GHG_RECALC_MISMATCH com line_id) e três exportações de 2026-12 (papel de trabalho de 3 folhas, pacote parcial ESRS E1 de 4 folhas e CSV de escopo 2); dois trilhos de fronteira fecham o painel: escrita local e medidores somente leitura de cobertura e escopo 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-ghg (painel de fechamento mensal): um livro de 12 linhas de 2026 com kWh e tCO2e por mês (total 804.123) calculados como kWh × 0.5703 ÷ 1000; a coluna direita traz o cartão de fator (R0 match_factor / R1 factor_import), o portão de estado verify_row (calculated → verified só com diferença zero; caso contrário, E_GHG_RECALC_MISMATCH com line_id) e três exportações de 2026-12 (papel de trabalho de 3 folhas, pacote parcial ESRS E1 de 4 folhas e CSV de escopo 2); dois trilhos de fronteira fecham o painel: escrita local e medidores somente leitura de cobertura e escopo 3">
 </picture>
 
 ## Instalação em três passos
@@ -145,11 +145,11 @@ A aceitação está em `ACCEPTANCE.csv`: 11 verificações públicas/sintéticas
 |---|---|---|---|---|---|---|
 | SKU-02-A01 | linhas de atividade elétrica (30) | 30/30 | 30 | true | public/synthetic | false |
 
-![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/quickstart.png)
 
 *A captura é a execução real de `node samples/quickstart/run.mjs --check` (2026-11-02) e coincide com o arquivo dourado; a amostra pública diária do MIT fica em `fixtures/public/mit/energy_daily.csv` (com `SOURCE.md` e a `LICENSE` de origem).*
 
-![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](docs/assets/dsh-ghg-demo.gif)
+![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
 *A versão animada da mesma execução.*
 
