@@ -11,7 +11,7 @@
 
 A local accounting plugin for DeepSeek Harness: read a CSV or text-based PDF electricity bill, calculate emissions with a public grid factor, and keep every byte on your machine — no network, no model call, no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -305,7 +305,7 @@ node samples/quickstart/run.mjs --check                  # golden re-run
 pnpm run gate:sku02                                      # acceptance gate (writes evidence/)
 ```
 
-Current version `0.2.3`.
+Current version `0.2.4`.
 
 Directory layout:
 
