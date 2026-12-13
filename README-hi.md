@@ -151,7 +151,7 @@ R0 = केवल पढ़ना; R1 = केवल स्थानीय स�
 
 ![dsh-ghg का वास्तविक quickstart आउटपुट: 12 महीने, 1,410,000 kWh → 804.123 tCO2e, पुनर्गणना में शून्य अंतर](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 ## कॉन्फ़िगरेशन
 

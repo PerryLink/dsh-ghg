@@ -151,6 +151,8 @@ Acceptance is recorded in `ACCEPTANCE.csv`: 11 public/synthetic checks, all `pas
 
 ![dsh-ghg real quickstart output: 12 months, 1,410,000 kWh → 804.123 tCO2e, zero recalculation diff](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *The animated version of the same run.*
 
 ## Configuration
@@ -305,7 +307,7 @@ node samples/quickstart/run.mjs --check                  # golden re-run
 pnpm run gate:sku02                                      # acceptance gate (writes evidence/)
 ```
 
-Current version `0.2.6`.
+Current version `0.2.7`.
 
 Directory layout:
 

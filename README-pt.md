@@ -147,7 +147,7 @@ A aceitação está em `ACCEPTANCE.csv`: 11 verificações públicas/sintéticas
 
 ![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/quickstart.png)
 
-*A captura é a execução real de `node samples/quickstart/run.mjs --check` (2026-11-02) e coincide com o arquivo dourado; a amostra pública diária do MIT fica em `fixtures/public/mit/energy_daily.csv` (com `SOURCE.md` e a `LICENSE` de origem).*
+*A captura é a mockup ilustrativo (saída real renderizada) de `node samples/quickstart/run.mjs --check` (2026-11-02) e coincide com o arquivo dourado; a amostra pública diária do MIT fica em `fixtures/public/mit/energy_daily.csv` (com `SOURCE.md` e a `LICENSE` de origem).*
 
 ![Saída real do quickstart do dsh-ghg: 12 meses, 1.410.000 kWh → 804,123 tCO2e, diferença de recálculo zero](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 

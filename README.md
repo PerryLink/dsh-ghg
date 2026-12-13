@@ -151,7 +151,7 @@ R0 = 只读；R1 = 只写本机 storage 与 `exports/`，从不联网。
 
 ![dsh-ghg quickstart 真实运行输出：12 个月 1,410,000 kWh → 804.123 tCO2e，逐行复算 0 差异](https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-demo.gif)
 
-*同一段真实运行的动图版本。*
+*同一段命令输出的示意动图版本（Illustrative mockup）。*
 
 ## 配置
 
@@ -305,7 +305,7 @@ node samples/quickstart/run.mjs --check                  # 金标复跑
 pnpm run gate:sku02                                      # 验收门禁（写 evidence/）
 ```
 
-当前版本 `0.2.6`。
+当前版本 `0.2.7`。
 
 目录布局：
 
