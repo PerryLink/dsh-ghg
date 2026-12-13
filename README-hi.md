@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="dsh-ghg हीरो: बाईं ओर शीर्षक और मूल्य पंक्तियाँ; दाईं ओर 2026 के 12 महीनों का बिजली चार्ट (1,410,000 kWh), समीकरण 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, 12/12 कवरेज, 12/12 शून्य-अंतर पुनर्गणना, और 3-शीट कार्यपत्रक तथा 4-शीट आंशिक ESRS E1 पैक">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-tool-card-2026-12-13.png" width="100%" alt="dsh-ghg का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ghg_period_coverage कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वार्षिक कवरेज आउटपुट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>ghg_period_coverage</code> टूल-परिणाम का Web UI रेंडर — इनपुट में रिपोर्टिंग वर्ष और आउटपुट में टूल का वास्तविक «12/12 महीने कवर, 0 अनुपस्थित»; ऊपर की संकुचित पंक्तियाँ इसी वास्तविक वार्षिक रन के 43 टूल कॉल हैं (12 इनजेस्ट / 12 गणना / 12 पंक्ति-पुनर्गणना और वर्कपेपर व ESRS निर्यात)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-ghg
 
@@ -320,7 +319,7 @@ pnpm run gate:sku02                                      # स्वीकृत
 | `docs/assets/` | README चित्र |
 | `evidence/` | स्वीकृति रन स्नैपशॉट (`result.json`) |
 
-शुरुआती हीरो और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python/Pillow + हाथ से लिखा SVG), जो `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg` लिखता है; जनरेटर दोबारा चलाया जा सकता है। आंकड़े गोल्डन fixture से हैं: 12 महीने, 1,410,000 kWh, 0.5703 kgCO2e/kWh, 804.123 tCO2e. पुरानी `docs/assets/dsh-ghg-flow-{light,dark}.svg` जोड़ी और एकल-संस्करण `dsh-ghg-flow.svg` बाहरी लिंक को 404 से बचाने के लिए रखे गए हैं।
+संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python/Pillow + हाथ से लिखा SVG), जो `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg` लिखता है; जनरेटर दोबारा चलाया जा सकता है। आंकड़े गोल्डन fixture से हैं: 12 महीने, 1,410,000 kWh, 0.5703 kgCO2e/kWh, 804.123 tCO2e. **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-ghg-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुरानी `docs/assets/dsh-ghg-flow-{light,dark}.svg` जोड़ी और एकल-संस्करण `dsh-ghg-flow.svg` बाहरी लिंक को 404 से बचाने के लिए रखे गए हैं।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `ghg`, `esg`, `electricity`, `perrylink`, `esrs`
 

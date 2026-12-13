@@ -60,6 +60,12 @@
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-ghg-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session built from the tools' real full-year quickstart output (12 months, 1,410,000 kWh → 804.123 tCO2e, 0 recalc diff, 12/12 coverage, 3-sheet workpaper, 4-sheet ESRS E1 pack; 43 tool calls in one turn). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions. Generated banner/flow/demo images stay in docs/assets. Version lines synced to 0.2.8. No code/API change.
+
 ## [0.2.7] - 2026-12-13
 
 ### Changed

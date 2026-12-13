@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-zh-light.webp" width="100%" alt="dsh-ghg 开头横幅：左侧标题与两行价值句；右侧是 2026 年 12 个月电费柱状图（合计 1,410,000 kWh）逐月折算，公式 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e，并标出 12/12 覆盖、逐行复算 12/12 零差异，以及 3 sheet 底稿与 4 sheet ESRS E1 包">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-tool-card-2026-12-13.png" width="100%" alt="dsh-ghg 真实工具结果卡片：DeepSeek Harness Web UI 中 ghg_period_coverage 工具调用展开后的输入参数与年度覆盖度输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>ghg_period_coverage</code> 工具结果的真实渲染——输入为核算年度，输出为工具真实返回的「12/12 个月覆盖、0 缺失」；上方折叠行是同一次真实全年运行里的 43 个工具调用（12 次导入 / 12 次折算 / 12 次逐行复算 + 底稿与 ESRS 导出）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-ghg
 
@@ -305,7 +304,7 @@ node samples/quickstart/run.mjs --check                  # 金标复跑
 pnpm run gate:sku02                                      # 验收门禁（写 evidence/）
 ```
 
-当前版本 `0.2.7`。
+当前版本 `0.2.8`。
 
 目录布局：
 
@@ -320,7 +319,7 @@ pnpm run gate:sku02                                      # 验收门禁（写 ev
 | `docs/assets/` | README 配图 |
 | `evidence/` | 验收运行快照（`result.json`） |
 
-开头 hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python/Pillow + 手写 SVG），输出 `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg`，可重复执行。图内数字取自金标：12 个月、1,410,000 kWh、0.5703 kgCO2e/kWh、804.123 tCO2e。旧的 `docs/assets/dsh-ghg-flow-{light,dark}.svg` 与单版 `dsh-ghg-flow.svg` 保留不删，避免外链 404。
+结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python/Pillow + 手写 SVG），输出 `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg`，可重复执行。图内数字取自金标：12 个月、1,410,000 kWh、0.5703 kgCO2e/kWh、804.123 tCO2e。**README 的 hero 已换成真实截图** `docs/assets/dsh-ghg-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。旧的 `docs/assets/dsh-ghg-flow-{light,dark}.svg` 与单版 `dsh-ghg-flow.svg` 保留不删，避免外链 404。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `ghg`, `esg`, `electricity`, `perrylink`, `esrs`
 

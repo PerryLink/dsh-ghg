@@ -33,5 +33,35 @@
     "alt": "dsh-ghg second capability real test run",
     "caption": "Illustrative mockup: rendered from command: node --test test/scope3.test.mjs — 4 tests passed, 0 failed (Scope 3 summary across the 15 GHG Protocol categories with category/value validation.) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-ghg-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-ghg real tool-result card: the ghg_period_coverage call expanded in the DeepSeek Harness Web UI, showing its input arguments and annual coverage output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ghg_period_coverage tool result from a fixture session built with the tools' real full-year quickstart output (12 months, 1,410,000 kWh → 804.123 tCO2e, 0 recalc diff, 12/12 coverage). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:10:46.466Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/toolview-ghg-20261213/session.v4.jsonl",
+    "session_id": "toolview-ghg-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-g/scripts/capture-real-g.mjs <token-url-file> fixtures-g/plan-ghg.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"ghg_period_coverage\"]",
+      "card_state_ok": "[data-tool=\"ghg_period_coverage\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"ghg_period_coverage\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 42 tool calls in one completed turn, run as the repo's real full-year quickstart workflow; the capture targets the [data-tool=\"ghg_period_coverage\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"ghg_period_coverage\", \"year\": \"2026\" and the real output line \"coverage 2026: 12/12 months, missing 0\"",
+      "the same page shows the other real tool calls of the year run (ghg_ingest / ghg_calculate / ghg_verify_row per month, ghg_scope_import, ghg_export_workpaper, ghg_export_esrs_pack, ghg_scope3_summary, ghg_match_factor)",
+      "page contains the real final assistant summary: \"全年核算完成：12 个月共 1410000 kWh → 804.123 tCO2e\" and \"逐行复算 12 行、0 差异\"",
+      "zero page errors; viewport 1440x900; PNG 132,512 B <= 400 KB"
+    ],
+    "image_sha256": "0e74c453c63ab978fb155e931e76fd1fbc11c4d7a5a8e7510e0f3493674bbf6c",
+    "image_bytes": 132512
   }
 ]

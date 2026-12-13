@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-hero-en-light.webp" width="100%" alt="Hero de dsh-ghg: título y frases de valor a la izquierda; a la derecha, un gráfico de los 12 meses de 2026 (1,410,000 kWh) con la ecuación 1,410,000 kWh × 0.5703 ÷ 1000 = 804.123 tCO2e, cobertura 12/12, verificación sin diferencias 12/12 y el papel de trabajo de 3 hojas más el paquete parcial ESRS E1 de 4 hojas">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-ghg/main/docs/assets/dsh-ghg-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-ghg: la llamada ghg_period_coverage expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la cobertura anual de salida">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>ghg_period_coverage</code> — el año de reporte como entrada y la cobertura real de la herramienta «12/12 meses, 0 faltantes» como salida; las filas contraídas de arriba son las 43 llamadas de la misma ejecución anual real (12 importaciones / 12 cálculos / 12 verificaciones por línea más las exportaciones de papel de trabajo y ESRS). La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
 
 # dsh-ghg
 
@@ -305,7 +304,7 @@ node samples/quickstart/run.mjs --check                  # repetición del archi
 pnpm run gate:sku02                                      # puerta de aceptación (escribe evidence/)
 ```
 
-Versión actual `0.2.1`.
+Versión actual `0.2.8`.
 
 Estructura de directorios:
 
@@ -320,7 +319,7 @@ Estructura de directorios:
 | `docs/assets/` | Imágenes del README |
 | `evidence/` | Instantáneas de ejecuciones de aceptación (`result.json`) |
 
-El hero y el diagrama de estructura los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow + SVG escrito a mano), que escribe `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg`; el generador es repetible. Las cifras salen del fixture dorado: 12 meses, 1,410,000 kWh, 0.5703 kgCO2e/kWh y 804.123 tCO2e. El par antiguo `docs/assets/dsh-ghg-flow-{light,dark}.svg` y la versión única `dsh-ghg-flow.svg` se conservan para que los enlaces externos no den 404.
+El diagrama de estructura y los banners hero programáticos los sigue generando [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow + SVG escrito a mano), que escribe `docs/assets/dsh-ghg-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-ghg-flow-v5-{light,dark}.svg`; el generador es repetible. Las cifras salen del fixture dorado: 12 meses, 1,410,000 kWh, 0.5703 kgCO2e/kWh y 804.123 tCO2e. El **hero del README es ahora una captura real**, `docs/assets/dsh-ghg-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH v0.3.0-rc.1 renderizara una sesión fixture con la salida real de las herramientas creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). El par antiguo `docs/assets/dsh-ghg-flow-{light,dark}.svg` y la versión única `dsh-ghg-flow.svg` se conservan para que los enlaces externos no den 404.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `ghg`, `esg`, `electricity`, `perrylink`, `esrs`
 

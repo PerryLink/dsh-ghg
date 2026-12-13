@@ -1,0 +1,63 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-ghg",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check"
+  ],
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tools' real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-ghg-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:10:46.466Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-ghg-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/toolview-ghg-20261213/session.v4.jsonl",
+      "tool": "ghg_period_coverage",
+      "tools_in_session": [
+        "ghg_facility_import",
+        "ghg_ingest",
+        "ghg_calculate",
+        "ghg_verify_row",
+        "ghg_scope_import",
+        "ghg_export_workpaper",
+        "ghg_export_esrs_pack",
+        "ghg_period_coverage",
+        "ghg_scope3_summary",
+        "ghg_match_factor"
+      ],
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/spec-dsh-ghg.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-g/scripts/capture-real-g.mjs <token-url-file> fixtures-g/plan-ghg.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"ghg_period_coverage\"]",
+        "card_state_ok": "[data-tool=\"ghg_period_coverage\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"ghg_period_coverage\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 43 tool calls in one completed turn, run as the repo's real full-year quickstart workflow; the capture targets the [data-tool=\"ghg_period_coverage\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"ghg_period_coverage\", \"year\": \"2026\" and the real output line \"coverage 2026: 12/12 months, missing 0\"",
+        "the same page shows the other real tool calls of the year run (ghg_ingest / ghg_calculate / ghg_verify_row per month, ghg_scope_import, ghg_export_workpaper, ghg_export_esrs_pack, ghg_scope3_summary, ghg_match_factor)",
+        "page contains the real final assistant summary: \"全年核算完成：12 个月共 1410000 kWh → 804.123 tCO2e\" and \"逐行复算 12 行、0 差异\"",
+        "zero page errors; viewport 1440x900; PNG 132,512 B <= 400 KB"
+      ],
+      "image_sha256": "0e74c453c63ab978fb155e931e76fd1fbc11c4d7a5a8e7510e0f3493674bbf6c",
+      "image_bytes": 132512,
+      "alt": "dsh-ghg real tool-result card: the ghg_period_coverage call expanded in the DeepSeek Harness Web UI, showing its input arguments and annual coverage output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ghg_period_coverage tool result from a fixture session built with the tools' real full-year quickstart output (12 months, 1,410,000 kWh → 804.123 tCO2e, 0 recalc diff, 12/12 coverage). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-ghg-tool-card-2026-12-13.png"
+}
