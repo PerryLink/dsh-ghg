@@ -57,7 +57,7 @@ Dentro de DSH basta con decir:
 1. **Instala** (elige uno de los cuatro canales; npm es el recomendado):
 
    ```sh
-   # npm (recomendado, 0.2.1 publicado)
+   # npm (recomendado; retraso de publicación en npm: latest del registry=0.2.2 (a 2026-12-14); la versión local 0.2.8 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile <name> add dsh-ghg
    # canal git (sigue main; lib/ es un artefacto de build y no está en el repo, así que ejecuta pnpm install && pnpm build en el checkout)
    dsh plugin --profile <name> add github:PerryLink/dsh-ghg
