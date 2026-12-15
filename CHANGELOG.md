@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.9] - 2026-12-15
+
+### Fixed
+
+- Docs: the five-language README install section no longer claims `0.2.1` was the published npm version (the claim was stale in all five languages, and the Hindi current-version line also still read 0.2.1). It now states the npm release lag: registry latest=0.2.2 (as of 2026-12-14), local version 0.2.9 is published as a GitHub Release, npm channel follow-up pending. No code/API change.
+- Release metadata refresh: bumped to 0.2.9 for the token-only GitHub Release; no runtime change.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -57,12 +66,6 @@
 ### Added
 
 - `ghg_scope3_summary`: aggregate Scope 3 rows across the 15 GHG Protocol Corporate Value Chain categories, with category-range and negative-value diagnostics. Verified by `node --test test/*.test.mjs` (13/13).
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: the five-language README install section no longer claims `0.2.1` was the published npm version (the claim was stale in all five languages, and the Hindi current-version line also still read 0.2.1). It now states the npm release lag: registry latest=0.2.2 (as of 2026-12-14), local version 0.2.8 published as a GitHub Release, npm channel follow-up pending. No code/API change.
 
 ## [0.2.8] - 2026-12-13
 
