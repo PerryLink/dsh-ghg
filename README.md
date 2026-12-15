@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-ghg?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ghg)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ghg/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ghg/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ghg?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ghg/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ghg?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ghg)
@@ -105,7 +105,7 @@ dsh plugin --profile <name> add dsh-ghg
 
 ## 核心能力
 
-- **电费活动入库（CSV）** —— 表头含 `date`（或 `month`）与 `kwh`，每行列宽必须与表头一致；`MWh`、空值、非有限数直接报错，不静默换算；单批上限 50,000 行。同一份文件重复导入按确定性 `activity_id` 跳过，不产生重复行；原文 SHA-256 存为 `evidence_sha256`。
+- **电费活动入库（CSV）** —— 表头含 `date`（或 `month`）与 `kwh`，每行列宽必须与表头一致；`MWh`、空值、非有限数直接报错，不静默换算；单批上限 50,000 行。同一份文件重复导入按确定性业务键跳过，不产生重复行；同一 facility/period 的修订 CSV 会复用未变行的键、更新 evidence 并删除新文件中已移除的行（及对应 lines）；原文 SHA-256 存为 `evidence_sha256`。
 - **文本型 PDF 入库** —— `pdfjs-dist` 抽文本后按「日期 + kWh」提取行；扫描件、图片型 PDF 不处理，明确报错。
 - **地点因子与自定义因子** —— 默认 `electricity-location-cn-2022-v1`（0.5703 kgCO2e/kWh，公开参考：2022 年中国电网平均，非鉴证级）；`ghg_factor_import` 可导入带版本的公开/合成因子并按其计算。
 - **逐行复算** —— `ghg_verify_row` 用每行存储的因子重算，返回 `mismatches` 与 `recalc_diff`；零差异的行标记为 `verified`。
@@ -278,7 +278,7 @@ R0 = 只读；R1 = 只写本机 storage 与 `exports/`，从不联网。
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`；开发与测试依赖固定在 `0.2.1-rc.3` 线） |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`；开发与测试依赖固定在 `0.2.1-rc.3` 线） |
 | Node | `>=24.9.0 <25` |
 | 宿主服务 | 需组合 `tools` 与 `storageDomain`（见 `src/plugin/index.ts` 的 `inject`） |
 | 平台 | 任何 DSH 可运行处；纯本地文件，无浏览器半 |

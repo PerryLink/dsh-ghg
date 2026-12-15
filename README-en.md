@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-ghg?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ghg)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ghg/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ghg/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ghg?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ghg/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ghg?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ghg)
@@ -105,7 +105,7 @@ quickstart ok
 
 ## Core capabilities
 
-- **Electricity ingest (CSV)** — the header must contain `date` (or `month`) and `kwh`, and every row must have the exact header width; `MWh`, empty values, and non-finite numbers fail loudly instead of being silently converted; the cap is 50,000 rows per batch. Re-importing the same file skips rows by deterministic `activity_id`, so nothing is duplicated; the source SHA-256 is stored as `evidence_sha256`.
+- **Electricity ingest (CSV)** — the header must contain `date` (or `month`) and `kwh`, and every row must have the exact header width; `MWh`, empty values, and non-finite numbers fail loudly instead of being silently converted; the cap is 50,000 rows per batch. Re-importing the same file skips unchanged rows by deterministic business key; for the same facility/period a revised CSV reuses unchanged keys, updates evidence and removes rows (and their lines) dropped from the new file; the source SHA-256 is stored as `evidence_sha256`.
 - **Text-based PDF ingest** — `pdfjs-dist` extracts text and the tool pulls date/kWh rows from it; scanned or image-only PDFs are refused loudly.
 - **Location factor and custom factors** — the default is `electricity-location-cn-2022-v1` (0.5703 kgCO2e/kWh, public reference: China national grid average 2022, not assurance-grade); `ghg_factor_import` imports a versioned public/synthetic factor and calculation uses it.
 - **Row-by-row recalculation** — `ghg_verify_row` recalculates with each line's stored factor and returns `mismatches` and `recalc_diff`; zero-diff lines are marked `verified`.
@@ -280,7 +280,7 @@ Checked against the source (`src/plugin/index.ts`, `src/plugin/tools.ts`, `src/p
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`; development and tests pin the `0.2.1-rc.3` line) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`; development and tests pin the `0.2.1-rc.3` line) |
 | Node | `>=24.9.0 <25` |
 | Host services | Requires `tools` and `storageDomain` (see `inject` in `src/plugin/index.ts`) |
 | Platforms | Anywhere DSH runs; pure local files, no browser half |

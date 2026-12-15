@@ -19,9 +19,47 @@ const toRows = <T extends object>(items: T[]): (string | number)[][] => {
     return typeof value === 'number' ? value : String(value ?? '')
   }))]
 }
-function requirePeriod(period: string) { if (!/^\d{4}-\d{2}$/.test(period)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad period: ${period}`) }
+function requirePeriod(period: string) { if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad period: ${period}`) }
 
 export function createTools(deps: ToolDeps) {
+  // Replace one facility/period activity batch atomically from the caller's point
+  // of view: stable business keys keep re-imports of a revised CSV idempotent,
+  // and rows removed from the new file are deleted (along with their stale lines).
+  const syncActivities = async (facility_id: string, period: string, rows: Array<{ date: string; kwh: number }>, evidence: string) => {
+    const existing = [...deps.activities.entries()].filter(([, a]) => a.facility_id === facility_id && a.period === period)
+    const existingByKey = new Map(existing)
+    const occurrence = new Map<string, number>()
+    const next = new Map<string, ActivityRecord>()
+    for (const row of rows) {
+      const base = JSON.stringify([facility_id, period, row.date, row.kwh])
+      const ordinal = (occurrence.get(base) ?? 0) + 1
+      occurrence.set(base, ordinal)
+      const activity_id = `act_${sha256([facility_id, period, row.date, row.kwh, ordinal].join('|')).slice(0, 16)}`
+      next.set(activity_id, { activity_id, facility_id, period, date: row.date, kwh: row.kwh, unit: 'kWh', evidence_sha256: evidence, created_at: now() })
+    }
+    const ids: string[] = []
+    let skipped = 0
+    for (const [key, record] of next) {
+      const old = existingByKey.get(key)
+      if (old !== undefined) {
+        skipped += 1
+        if (old.evidence_sha256 !== evidence) await deps.activities.put(key, { ...old, evidence_sha256: evidence })
+      } else {
+        await deps.activities.put(key, record)
+        ids.push(key)
+      }
+    }
+    const removed = existing.filter(([key]) => !next.has(key))
+    const removedActivityIds = new Set(removed.map(([key]) => key))
+    for (const [key] of removed) if (deps.activities.delete) await deps.activities.delete(key)
+    if (removedActivityIds.size > 0 && deps.lines.delete) {
+      for (const [lineKey, line] of [...deps.lines.entries()]) {
+        if (removedActivityIds.has(line.activity_id)) await deps.lines.delete(lineKey)
+      }
+    }
+    return { ids, inserted: ids.length, skipped }
+  }
+
   const facilityImport = defineTool({
     name: 'ghg_facility_import',
     description: 'Import a small facility boundary (id/name/site/region) into the local GHG pool. Local R1 write; no external system.',
@@ -47,17 +85,11 @@ export function createTools(deps: ToolDeps) {
       requirePeriod(args.period)
       const rows = parseCsv(args.csv_text)
       const evidence = sha256(args.csv_text)
-      const ids: string[] = []
-      let skipped = 0
-      for (const [index, row] of rows.entries()) {
+      for (const row of rows) {
         if (!row.date.startsWith(args.period)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `row ${row.date} is outside ${args.period}`)
-        // Deterministic id: re-ingesting the same file yields the same keys, so rows are skipped instead of duplicated/overwritten.
-        const activity_id = `act_${sha256([args.facility_id, args.period, row.date, row.kwh, evidence, index].join('|')).slice(0, 16)}`
-        if (deps.activities.get(activity_id)) { skipped += 1; continue }
-        const record: ActivityRecord = { activity_id, facility_id: args.facility_id, period: args.period, date: row.date, kwh: row.kwh, unit: 'kWh', evidence_sha256: evidence, created_at: now() }
-        await deps.activities.put(record.activity_id, record); ids.push(record.activity_id)
       }
-      return { activity_ids: ids, rows: ids.length, skipped, evidence_sha256: evidence }
+      const synced = await syncActivities(args.facility_id, args.period, rows, evidence)
+      return { activity_ids: synced.ids, rows: synced.inserted, skipped: synced.skipped, evidence_sha256: evidence }
     },
   })
 
@@ -97,15 +129,12 @@ export function createTools(deps: ToolDeps) {
         const page = await pdf.getPage(pageNo); const content = await page.getTextContent(); text += content.items.map((item: any) => item.str ?? '').join('\n') + '\n'
       }
       const rows = parseElectricityPdfText(text)
-      const evidence = sha256(buffer); let inserted = 0; let skipped = 0
-      for (const [index, row] of rows.entries()) {
+      const evidence = sha256(buffer)
+      for (const row of rows) {
         if (!row.date.startsWith(args.period)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `row ${row.date} is outside ${args.period}`)
-        const activity_id = `act_${sha256([args.facility_id, args.period, row.date, row.kwh, evidence, index].join('|')).slice(0, 16)}`
-        if (deps.activities.get(activity_id)) { skipped += 1; continue }
-        const activity: ActivityRecord = { activity_id, facility_id: args.facility_id, period: args.period, date: row.date, kwh: row.kwh, unit: 'kWh', evidence_sha256: evidence, created_at: now() }
-        await deps.activities.put(activity.activity_id, activity); inserted += 1
       }
-      return { rows: inserted, skipped, evidence_sha256: evidence }
+      const synced = await syncActivities(args.facility_id, args.period, rows, evidence)
+      return { rows: synced.inserted, skipped: synced.skipped, evidence_sha256: evidence }
     },
   })
 
@@ -149,7 +178,7 @@ export function createTools(deps: ToolDeps) {
     output: { schema: { type: 'object', additionalProperties: false, properties: { checked: { type: 'number', required: true }, mismatches: { type: 'array', items: { type: 'string' }, required: true }, recalc_diff: { type: 'number', required: true } } }, render: (_a, v) => text(`verified ${v.checked} lines; mismatches=${v.mismatches.length}`) },
     async execute(args) {
       requirePeriod(args.period)
-      const lines = [...deps.lines.entries()].map(([, value]) => value).filter((line) => line.facility_id === args.facility_id && line.period === args.period)
+      const lines = [...deps.lines.entries()].map(([, value]) => value).filter((line) => line.facility_id === args.facility_id && line.period === args.period && (args.factor_id === undefined || line.factor_id === args.factor_id))
       const mismatches: string[] = []
       let diff = 0
       for (const line of lines) {
@@ -168,9 +197,9 @@ export function createTools(deps: ToolDeps) {
     output: { schema: { type: 'object', additionalProperties: false, properties: { path: { type: 'string', required: true }, sha256: { type: 'string', required: true }, sheets: { type: 'number', required: true } } }, render: (_a, v) => text(`exported ${v.sheets} sheets`) },
     async execute(args) {
       requirePeriod(args.period)
-      const facilities = [...deps.facilities.entries()].map(([, value]) => value)
+      const facilities = [...deps.facilities.entries()].map(([, value]) => value).filter((f) => f.facility_id === args.facility_id)
       const activities = [...deps.activities.entries()].map(([, value]) => value).filter((a) => a.facility_id === args.facility_id && a.period === args.period)
-      const lines = [...deps.lines.entries()].map(([, value]) => value).filter((l) => l.facility_id === args.facility_id && l.period === args.period)
+      const lines = [...deps.lines.entries()].map(([, value]) => value).filter((l) => l.facility_id === args.facility_id && l.period === args.period && (args.factor_id === undefined || l.factor_id === args.factor_id))
       const sheets = [
         { name: 'Facilities', rows: toRows(facilities.map((f) => ({ facility_id: f.facility_id, name: f.name, site: f.site, region: f.region }))) },
         { name: 'Activities', rows: toRows(activities.map((a) => ({ activity_id: a.activity_id, date: a.date, kwh: a.kwh, evidence_sha256: a.evidence_sha256 }))) },
@@ -187,7 +216,7 @@ export function createTools(deps: ToolDeps) {
 
   const exportEsrs = defineTool({
     name: 'ghg_export_esrs',
-    description: 'Export a partial ESRS E1 CSV summary (Scope 2 only; Scope 1/3 not in boundary) for a period. Local R1 write; not assurance-grade.',
+    description: 'Export a partial ESRS E1 CSV summary (Scope 2 plus imported Scope 1/3, defaulting to 0) for a period. Local R1 write; not assurance-grade.',
     parameters: { period: { type: 'string', required: true } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { path: { type: 'string', required: true }, sha256: { type: 'string', required: true }, scope2_tco2e: { type: 'number', required: true }, rows: { type: 'number', required: true } } }, render: (_a, v) => text(`ESRS E1 Scope2=${v.scope2_tco2e}`) },
     async execute(args) {
@@ -195,7 +224,9 @@ export function createTools(deps: ToolDeps) {
       const lines = [...deps.lines.entries()].map(([, v]) => v).filter((line) => line.period === args.period)
       if (lines.length === 0) throw new GhgError('E_GHG_BILL_INCOMPLETE', `no emission lines for ${args.period}`)
       const scope2 = Math.round(lines.reduce((sum, line) => sum + line.emissions_tco2e, 0) * 1e6) / 1e6
-      const csv = ['esrs_e1_field,value', `period,${args.period}`, `scope1_tco2e,0`, `scope2_tco2e,${scope2}`, `scope3_tco2e,0`, `boundary,partial`, `data_quality,partial`, `factor_id,${FACTOR_ID}`, `rows,${lines.length}`].join('\n') + '\n'
+      const scope = deps.scopes?.get(args.period)
+      const factors = [...new Set(lines.map((line) => line.factor_id))].join(',')
+      const csv = ['esrs_e1_field,value', `period,${args.period}`, `scope1_tco2e,${scope?.scope1_tco2e ?? 0}`, `scope2_tco2e,${scope2}`, `scope3_tco2e,${scope?.scope3_tco2e ?? 0}`, `boundary,partial`, `data_quality,partial`, `factor_id,${factors}`, `rows,${lines.length}`].join('\n') + '\n'
       const dir = path.join(deps.baseDir, 'exports')
       const file = await safeExportPath(dir, `esrs-e1-${args.period}.csv`); await writeFile(file, csv)
       return { path: file, sha256: sha256(csv), scope2_tco2e: scope2, rows: lines.length }
@@ -205,7 +236,7 @@ export function createTools(deps: ToolDeps) {
 
   const exportEsrsPack = defineTool({
     name: 'ghg_export_esrs_pack',
-    description: 'Export a partial ESRS E1 xlsx pack (summary, methodology, data quality, lines). Scope 2 only; Scope 1/3 are explicitly not in boundary. Local R1 write; not assurance-grade.',
+    description: 'Export a partial ESRS E1 xlsx pack (summary, methodology, data quality, lines). Scope 2 plus imported Scope 1/3; missing Scope 1/3 are marked not in boundary. Local R1 write; not assurance-grade.',
     parameters: { period: { type: 'string', required: true } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { path: { type: 'string', required: true }, sha256: { type: 'string', required: true }, sheets: { type: 'number', required: true }, scope2_tco2e: { type: 'number', required: true } } }, render: (_a, v) => text(`ESRS pack Scope2=${v.scope2_tco2e}`) },
     async execute(args) {
@@ -214,6 +245,7 @@ export function createTools(deps: ToolDeps) {
       if (lines.length === 0) throw new GhgError('E_GHG_BILL_INCOMPLETE', `no emission lines for ${args.period}`)
       const scope2 = Math.round(lines.reduce((sum, line) => sum + line.emissions_tco2e, 0) * 1e6) / 1e6
       const scope = deps.scopes?.get(args.period)
+      const boundaryNote = scope === undefined ? 'Scope 2 only' : 'Scope 2 + declared Scope 1/3 (public/synthetic)'
       const factors = [...new Set(lines.map((line) => line.factor_id))].join(',')
       const sheets = [
         {
@@ -223,7 +255,7 @@ export function createTools(deps: ToolDeps) {
             { field: 'scope1_tco2e', value: scope?.scope1_tco2e ?? 0, note: scope ? `public/synthetic: ${scope.source}` : 'not in boundary' },
             { field: 'scope2_tco2e', value: scope2, note: 'location-based electricity' },
             { field: 'scope3_tco2e', value: scope?.scope3_tco2e ?? 0, note: scope ? `public/synthetic: ${scope.source}` : 'not in boundary' },
-            { field: 'boundary', value: 'partial', note: 'Scope 2 only' },
+            { field: 'boundary', value: 'partial', note: boundaryNote },
           ]),
         },
         {
@@ -240,7 +272,7 @@ export function createTools(deps: ToolDeps) {
           rows: toRows([
             { item: 'completeness', value: 'partial' },
             { item: 'assurance', value: 'not assurance-grade' },
-            { item: 'exclusions', value: 'Scope 1, Scope 3, non-electricity' },
+            { item: 'exclusions', value: scope === undefined ? 'Scope 1, Scope 3, non-electricity' : 'non-electricity; declared Scope 1/3 are public/synthetic inputs' },
           ]),
         },
         {
@@ -263,12 +295,16 @@ export function createTools(deps: ToolDeps) {
     async execute(args) {
       if (!/^\d{4}$/.test(args.year)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad year: ${args.year}`)
       const byMonth = new Map<string, { rows: number; kwh: number }>()
+      const emissionsByActivity = new Map<string, number>()
+      for (const [, line] of deps.lines.entries()) emissionsByActivity.set(line.activity_id, line.emissions_tco2e)
+      let tco2e = 0
       for (const [, activity] of deps.activities.entries()) {
         if (!String(activity.period).startsWith(args.year)) continue
         const cell = byMonth.get(activity.period) ?? { rows: 0, kwh: 0 }
         cell.rows += 1
         cell.kwh += activity.kwh
         byMonth.set(activity.period, cell)
+        tco2e += emissionsByActivity.get(activity.activity_id) ?? emissionTco2e(activity.kwh)
       }
       const covered = [...byMonth.keys()].sort()
       const missing: string[] = []
@@ -278,7 +314,7 @@ export function createTools(deps: ToolDeps) {
       }
       const rows = covered.reduce((sum, key) => sum + (byMonth.get(key)?.rows ?? 0), 0)
       const kwh = covered.reduce((sum, key) => sum + (byMonth.get(key)?.kwh ?? 0), 0)
-      return { year: args.year, covered_months: covered, missing_months: missing, rows, kwh: Math.round(kwh * 1e6) / 1e6, tco2e: Math.round(emissionTco2e(kwh) * 1e9) / 1e9, complete: missing.length === 0 }
+      return { year: args.year, covered_months: covered, missing_months: missing, rows, kwh: Math.round(kwh * 1e6) / 1e6, tco2e: Math.round(tco2e * 1e9) / 1e9, complete: missing.length === 0 }
     },
   })
 

@@ -14,7 +14,7 @@ export type ActivityRecord = z.infer<typeof activitySchema>
 export type ScopeRecord = z.infer<typeof scopeSchema>
 export type FactorRecord = z.infer<typeof factorSchema>
 export type LineRecord = z.infer<typeof lineSchema>
-export type Table<T> = { get(key: string): T | undefined; entries(): IterableIterator<[string, T]>; readonly size: number; put(key: string, value: T): Promise<void> }
+export type Table<T> = { get(key: string): T | undefined; entries(): IterableIterator<[string, T]>; readonly size: number; put(key: string, value: T): Promise<void>; delete?(key: string): Promise<boolean> }
 
 export const ghgSpec = defineDomain({ name: 'ghg', version: 1, tables: { facilities: domainTable<string, FacilityRecord>(facilitySchema), activities: domainTable<string, ActivityRecord>(activitySchema), lines: domainTable<string, LineRecord>(lineSchema), factors: domainTable<string, FactorRecord>(factorSchema), scopes: domainTable<string, ScopeRecord>(scopeSchema) } })
 export async function openGhgTables(ctx: Context): Promise<{ facilities: Table<FacilityRecord>; activities: Table<ActivityRecord>; lines: Table<LineRecord>; factors: Table<FactorRecord>; scopes: Table<ScopeRecord> }> {

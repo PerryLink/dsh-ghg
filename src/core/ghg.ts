@@ -85,23 +85,76 @@ export function emissionTco2e(kwh: number, factorValue = FACTOR_VALUE_KG_PER_KWH
 /** Upper bound on imported activity rows; protects against memory/CPU abuse on huge CSVs. */
 export const CSV_MAX_ROWS = 50_000
 
+/** RFC 4180 CSV reader (quoted commas/newlines, doubled quotes, BOM and CRLF). */
+function parseCsvRows(text: string): string[][] {
+  const source = text.replace(/^\uFEFF/, '')
+  const rows: string[][] = []
+  let row: string[] = []
+  let field = ''
+  let quoted = false
+  let quoteClosed = false
+  const fail = (message: string): never => { throw new GhgError('E_GHG_BILL_INCOMPLETE', message) }
+  for (let i = 0; i < source.length; i += 1) {
+    const ch = source[i]!
+    if (quoted) {
+      if (ch === '"') {
+        if (source[i + 1] === '"') { field += '"'; i += 1 } else { quoted = false; quoteClosed = true }
+      } else field += ch
+      continue
+    }
+    if (quoteClosed && ch !== ',' && ch !== '\r' && ch !== '\n') fail('unexpected character after closing quote')
+    if (ch === '"') {
+      if (field.trim() !== '') fail('unexpected quote inside field')
+      field = ''
+      quoted = true
+      continue
+    }
+    if (ch === ',') { row.push(field.trim()); field = ''; quoteClosed = false; continue }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && source[i + 1] === '\n') i += 1
+      row.push(field.trim()); field = ''; quoteClosed = false
+      if (!(row.length === 1 && row[0] === '')) rows.push(row)
+      row = []
+      continue
+    }
+    field += ch
+  }
+  if (quoted) fail('unterminated quoted field')
+  if (field !== '' || row.length > 0) {
+    row.push(field.trim())
+    if (!(row.length === 1 && row[0] === '')) rows.push(row)
+  }
+  return rows
+}
+
+/** `YYYY-MM` or `YYYY-MM-DD` that maps to a real calendar month/day. */
+function isValidDateOrMonth(raw: string): boolean {
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/u.exec(raw)
+  if (match === null) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  if (month < 1 || month > 12) return false
+  if (match[3] === undefined) return true
+  const day = Number(match[3])
+  const date = new Date(Date.UTC(year, month - 1, day))
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+}
+
 export function parseCsv(text: string): Array<{ date: string; kwh: number }> {
-  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/).filter((line) => line.trim() !== '')
+  const lines = parseCsvRows(text)
   if (lines.length < 2) throw new GhgError('E_GHG_BILL_INCOMPLETE', 'CSV needs header + rows')
-  const header = lines[0]!.split(',').map((value) => value.trim().toLowerCase())
+  const header = lines[0]!.map((value) => value.toLowerCase())
   const dateIndex = header.indexOf('date') >= 0 ? header.indexOf('date') : header.indexOf('month')
   const kwhIndex = header.indexOf('kwh')
   if (dateIndex < 0 || kwhIndex < 0) throw new GhgError('E_GHG_UNIT_MISMATCH', 'CSV header must include date/month and kwh')
   const dataLines = lines.slice(1)
   if (dataLines.length > CSV_MAX_ROWS) throw new GhgError('E_GHG_BILL_INCOMPLETE', `CSV exceeds ${CSV_MAX_ROWS} rows`)
   const rows: Array<{ date: string; kwh: number }> = []
-  for (const [index, line] of dataLines.entries()) {
-    const cells = line.split(',').map((value) => value.trim())
-    // Hand-written split(',') silently shifts columns when a cell is missing; require the exact width.
+  for (const [index, cells] of dataLines.entries()) {
     if (cells.length !== header.length) throw new GhgError('E_GHG_BILL_INCOMPLETE', `row ${index + 2}: expected ${header.length} columns, got ${cells.length}`)
     const date = cells[dateIndex] ?? ''
     const raw = cells[kwhIndex] ?? ''
-    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(date)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad date: ${date}`)
+    if (!isValidDateOrMonth(date)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad date: ${date}`)
     if (raw === '') throw new GhgError('E_GHG_BILL_INCOMPLETE', `row ${index + 2}: empty kWh`)
     if (raw.includes('mwh') || raw.includes('MWh')) throw new GhgError('E_GHG_UNIT_MISMATCH', 'use kWh, not MWh')
     const kwh = Number(raw)
@@ -119,7 +172,7 @@ export function parseElectricityPdfText(text: string): Array<{ date: string; kwh
   for (const match of text.matchAll(re)) {
     const date = match[1]!
     const kwh = Number(match[2])
-    if (!Number.isFinite(kwh) || kwh < 0) continue
+    if (!Number.isFinite(kwh) || kwh < 0 || !isValidDateOrMonth(date)) continue
     rows.push({ date, kwh })
   }
   if (rows.length === 0) throw new GhgError('E_GHG_BILL_INCOMPLETE', 'PDF text has no date/kWh rows')

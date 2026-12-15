@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { readWorkbook } from '../lib/core/xlsx-lite.js'
 import { createTools } from '../lib/plugin/tools.js'
+import { parseCsv } from '../lib/core/ghg.js'
 
 class FakeTable {
   map = new Map()
@@ -78,6 +79,21 @@ test('year coverage reports covered and missing months with totals', async () =>
     assert.ok(coverage.tco2e > 0)
     assert.equal(coverage.complete, false)
     await assert.rejects(() => byName['ghg_period_coverage'].execute({ year: '26' }, exec), /E_GHG_BILL_INCOMPLETE/)
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+
+test('coverage uses stored emissions from a custom factor instead of the default factor', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-ghg-custom-coverage-'))
+  try {
+    const tools = createTools({ facilities: new FakeTable(), activities: new FakeTable(), lines: new FakeTable(), factors: new FakeTable(), baseDir: path.join(dir, 'store') })
+    const byName = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+    const exec = { callId: 'ghg-call', agent: { id: 'tester' } }
+    await byName['ghg_facility_import'].execute({ facilities: [{ facility_id: 'F1', name: 'Synthetic plant', site: 'CN', region: 'CN' }] }, exec)
+    await byName['ghg_factor_import'].execute({ factor_id: 'custom', value_kg_per_kwh: 1, source: 'synthetic' }, exec)
+    await byName['ghg_ingest'].execute({ facility_id: 'F1', period: '2026-01', csv_text: 'date,kwh\n2026-01-01,1000' }, exec)
+    await byName['ghg_calculate'].execute({ facility_id: 'F1', period: '2026-01', factor_id: 'custom' }, exec)
+    const coverage = await byName['ghg_period_coverage'].execute({ year: '2026' }, exec)
+    assert.equal(coverage.tco2e, 1)
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
 
@@ -175,5 +191,48 @@ test('public/synthetic Scope 1/3 values appear in ESRS pack', async () => {
     const rows = sheetRecords(readWorkbook(await readFile(pack.path)), 'E1-6 Summary')
     assert.ok(rows.some((row) => row.field === 'scope1_tco2e' && row.value === 1.25))
     assert.ok(rows.some((row) => row.field === 'scope3_tco2e' && row.value === 2.5))
+    assert.ok(rows.some((row) => row.field === 'boundary' && /declared Scope 1\/3/.test(row.note)))
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+
+test('CSV parser handles BOM and quoted cells',()=>{const rows=parseCsv('\uFEFF"date","kwh"\n"2026-01-01","100"\n');assert.deepEqual(rows,[{date:'2026-01-01',kwh:100}])})
+
+test('invalid period, month and calendar dates are rejected', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-ghg-dates-'))
+  try {
+    const { byName, exec } = await setup(dir)
+    await assert.rejects(() => byName['ghg_ingest'].execute({ facility_id: 'F1', period: '2026-13', csv_text: 'date,kwh\n2026-01-01,10' }, exec), /E_GHG_BILL_INCOMPLETE/)
+    await assert.rejects(() => byName['ghg_ingest'].execute({ facility_id: 'F1', period: '2026-02', csv_text: 'date,kwh\n2026-02-30,10' }, exec), /E_GHG_BILL_INCOMPLETE/)
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+test('ESRS CSV uses imported Scope 1/3 and the line factor ids', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-ghg-esrs-scope-'))
+  try {
+    const tools = createTools({ facilities: new FakeTable(), activities: new FakeTable(), lines: new FakeTable(), scopes: new FakeTable(), baseDir: path.join(dir, 'store') })
+    const by = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+    const exec = { callId: 'scope' }
+    await by['ghg_facility_import'].execute({ facilities: [{ facility_id: 'F1', name: 'Synthetic' }] }, exec)
+    await by['ghg_ingest'].execute({ facility_id: 'F1', period: '2026-01', csv_text: 'date,kwh\n2026-01-01,1000' }, exec)
+    await by['ghg_scope_import'].execute({ period: '2026-01', scope1_tco2e: 1.25, scope3_tco2e: 2.5, source: 'synthetic test' }, exec)
+    await by['ghg_calculate'].execute({ facility_id: 'F1', period: '2026-01' }, exec)
+    const esrs = await by['ghg_export_esrs'].execute({ period: '2026-01' }, exec)
+    const text = await readFile(esrs.path, 'utf8')
+    assert.match(text, /scope1_tco2e,1\.25/)
+    assert.match(text, /scope3_tco2e,2\.5/)
+    assert.match(text, /factor_id,electricity-location-cn-2022-v1/)
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+test('workpaper Facilities sheet only contains the requested facility', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-ghg-workpaper-'))
+  try {
+    const tools = createTools({ facilities: new FakeTable(), activities: new FakeTable(), lines: new FakeTable(), baseDir: path.join(dir, 'store') })
+    const by = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+    const exec = { callId: 'wp' }
+    await by['ghg_facility_import'].execute({ facilities: [{ facility_id: 'F1', name: 'One' }, { facility_id: 'F2', name: 'Two' }] }, exec)
+    await by['ghg_ingest'].execute({ facility_id: 'F1', period: '2026-01', csv_text: 'date,kwh\n2026-01-01,100' }, exec)
+    await by['ghg_calculate'].execute({ facility_id: 'F1', period: '2026-01' }, exec)
+    const exported = await by['ghg_export_workpaper'].execute({ facility_id: 'F1', period: '2026-01' }, exec)
+    const wb = readWorkbook(await readFile(exported.path))
+    assert.deepEqual(sheetRecords(wb, 'Facilities').map((row) => row.facility_id), ['F1'])
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
