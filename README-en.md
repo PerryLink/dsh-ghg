@@ -10,7 +10,7 @@
 
 A local accounting plugin for DeepSeek Harness: read a CSV or text-based PDF electricity bill, calculate emissions with a public grid factor, and keep every byte on your machine — no network, no model call, no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -57,7 +57,7 @@ Inside DSH you can simply say:
 1. **Install** (pick one of four channels; npm is recommended):
 
    ```sh
-   # npm (recommended; npm release lag: registry latest=0.2.2 (as of 2026-12-14); local version 0.2.9 is published as a GitHub Release, npm channel follow-up pending)
+   # npm (recommended; npm release lag: registry latest=0.2.2 (as of 2026-12-14); local version 0.2.10 is published as a GitHub Release, npm channel follow-up pending)
    dsh plugin --profile <name> add dsh-ghg
    # git channel (tracks main; lib/ is a build artifact and is not committed, so run pnpm install && pnpm build in the checkout first)
    dsh plugin --profile <name> add github:PerryLink/dsh-ghg
@@ -306,7 +306,7 @@ node samples/quickstart/run.mjs --check                  # golden re-run
 pnpm run gate:sku02                                      # acceptance gate (writes evidence/)
 ```
 
-Current version `0.2.9`.
+Current version `0.2.10`.
 
 Directory layout:
 
