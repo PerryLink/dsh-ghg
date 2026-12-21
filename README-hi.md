@@ -57,7 +57,7 @@ DSH में आप सीधे कह सकते हैं:
 1. **इंस्टॉल करें** (चार में से कोई एक चैनल; npm अनुशंसित है):
 
    ```sh
-   # npm (अनुशंसित; npm प्रकाशन विलंब: registry latest=0.2.2 (2026-12-14 तक); स्थानीय संस्करण 0.2.11 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm (अनुशंसित; npm प्रकाशन विलंब: registry latest=0.2.2 (2026-12-14 तक); स्थानीय संस्करण 0.2.12 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile <name> add dsh-ghg
    # git चैनल (main का अनुसरण; lib/ बिल्ड आर्टिफ़ैक्ट है और रेपो में नहीं है, इसलिए checkout में पहले pnpm install && pnpm build चलाएँ)
    dsh plugin --profile <name> add github:PerryLink/dsh-ghg
@@ -304,7 +304,7 @@ node samples/quickstart/run.mjs --check                  # गोल्डन �
 pnpm run gate:sku02                                      # स्वीकृति गेट (evidence/ लिखता है)
 ```
 
-वर्तमान संस्करण `0.2.11`।
+वर्तमान संस्करण `0.2.12`।
 
 निर्देशिका संरचना:
 

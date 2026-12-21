@@ -57,7 +57,7 @@ Dentro do DSH basta dizer:
 1. **Instale** (escolha um dos quatro canais; npm é o recomendado):
 
    ```sh
-   # npm (recomendado; atraso de publicação no npm: latest do registry=0.2.2 (em 2026-12-14); a versão local 0.2.11 está publicada como GitHub Release, pendente da recuperação do canal npm)
+   # npm (recomendado; atraso de publicação no npm: latest do registry=0.2.2 (em 2026-12-14); a versão local 0.2.12 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile <name> add dsh-ghg
    # canal git (acompanha a main; lib/ é artefato de build e não está no repositório, então rode pnpm install && pnpm build no checkout)
    dsh plugin --profile <name> add github:PerryLink/dsh-ghg
@@ -304,7 +304,7 @@ node samples/quickstart/run.mjs --check                  # repetição do arquiv
 pnpm run gate:sku02                                      # portão de aceitação (grava evidence/)
 ```
 
-Versão atual `0.2.11`.
+Versão atual `0.2.12`.
 
 Estrutura de diretórios:
 

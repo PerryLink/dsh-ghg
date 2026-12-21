@@ -57,7 +57,7 @@ dsh plugin --profile <name> add dsh-ghg
 1. **安装**（四选一；npm 是推荐通道）：
 
    ```sh
-   # npm（推荐；npm 发布滞后：registry latest=0.2.2，截至 2026-12-14；本地版本 0.2.11 已发布 GitHub Release，待 npm 通道恢复后跟进）
+   # npm（推荐；npm 发布滞后：registry latest=0.2.2，截至 2026-12-14；本地版本 0.2.12 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile <name> add dsh-ghg
    # git 通道（跟随 main；lib/ 是构建产物、不入库，需在 checkout 内先 pnpm install && pnpm build）
    dsh plugin --profile <name> add github:PerryLink/dsh-ghg
@@ -304,7 +304,7 @@ node samples/quickstart/run.mjs --check                  # 金标复跑
 pnpm run gate:sku02                                      # 验收门禁（写 evidence/）
 ```
 
-当前版本 `0.2.11`。
+当前版本 `0.2.12`。
 
 目录布局：
 
