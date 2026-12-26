@@ -20,6 +20,13 @@
 dsh plugin --profile <name> add dsh-ghg
 ```
 
+### 装完后第一句试试
+
+> 我有一份全年电费台账，帮我折算成范围二排放，逐行复算后导出底稿和 ESRS E1 摘要。
+
+*(自带样例路径：`samples/quickstart/input/electricity-2026.csv`，零准备直接可测)*
+
+
 2. 在源码检出目录构建并运行自带合成样例自检（预期输出 `quickstart ok`）：
 
 ```bash

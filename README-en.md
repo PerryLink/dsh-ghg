@@ -20,6 +20,13 @@ Offline Scope 2 electricity GHG accounting plugin for DeepSeek Harness (DSH). In
 dsh plugin --profile <name> add dsh-ghg
 ```
 
+### Try this first after install
+
+> 我有一份全年电费台账，帮我折算成范围二排放，逐行复算后导出底稿和 ESRS E1 摘要。
+
+*(Bundled sample: `samples/quickstart/input/electricity-2026.csv`)*
+
+
 2. Build and run the bundled synthetic quickstart check (expects `quickstart ok`):
 
 ```bash
