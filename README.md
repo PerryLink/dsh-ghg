@@ -38,6 +38,11 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-ghg 快速上手输出](docs/assets/quickstart.png)
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **严格电费活动入库（CSV / 文本型 PDF）**：`ghg_ingest` 校验 `date`/`month` + `kwh` 表头、列宽与 50,000 行上限，拒绝 `MWh`、空值与非有限数，保留原文 `evidence_sha256` 并按业务键幂等去重；`ghg_ingest_pdf` 使用 `pdfjs-dist` 提取文本层日期与 kWh。
@@ -87,7 +92,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
