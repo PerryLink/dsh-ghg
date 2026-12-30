@@ -292,6 +292,7 @@ export function createTools(deps: ToolDeps) {
     description: 'Report month coverage for one reporting year from stored electricity activity: covered/missing months, rows, kWh and calculated tCO2e. Read-only completeness check; local only, no external system.',
     parameters: { year: { type: 'string', required: true } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { year: { type: 'string', required: true }, covered_months: { type: 'array', items: { type: 'string' }, required: true }, missing_months: { type: 'array', items: { type: 'string' }, required: true }, rows: { type: 'number', required: true }, kwh: { type: 'number', required: true }, tco2e: { type: 'number', required: true }, complete: { type: 'boolean', required: true } } }, render: (_a, v) => text(`coverage ${v.year}: ${v.covered_months.length}/12 months, missing ${v.missing_months.length}`) },
+    isConcurrencySafe: () => true,
     async execute(args) {
       if (!/^\d{4}$/.test(args.year)) throw new GhgError('E_GHG_BILL_INCOMPLETE', `bad year: ${args.year}`)
       const byMonth = new Map<string, { rows: number; kwh: number }>()
@@ -323,6 +324,7 @@ export function createTools(deps: ToolDeps) {
     description: 'Summarise Scope 3 rows by the 15 GHG Protocol categories: per-category totals, reported count and category/value issues. Read-only; no writes.',
     parameters: { rows: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { category: { type: 'number', required: true }, tco2e: { type: 'number', required: true }, source: { type: 'string' } } } } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { total_tco2e: { type: 'number', required: true }, reported_categories: { type: 'number', required: true }, categories: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { category: { type: 'number', required: true }, name: { type: 'string', required: true }, tco2e: { type: 'number', required: true } } } }, issues: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { code: { type: 'string', required: true }, detail: { type: 'string', required: true } } } } } }, render: (_a, v) => text(`scope3 ${v.total_tco2e} tCO2e across ${v.reported_categories} categories`) },
+    isConcurrencySafe: () => true,
     async execute(args) { return summarizeScope3(args.rows) },
   })
 

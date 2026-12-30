@@ -92,7 +92,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
+Node `^24.22.3 || >=26.13.1` · DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -131,3 +131,4 @@ pnpm run check
 基于 [Apache-2.0](LICENSE) 许可证发布。本插件为社区作品，与 DeepSeek 官方无关。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
