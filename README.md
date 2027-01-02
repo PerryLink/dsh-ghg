@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 面向 DeepSeek Harness（DSH）的离线范围二（Scope 2）碳排放核算插件，支持电费 CSV 与文本型 PDF 入库、公开/自定义电网因子折算、逐行复算核验、年度月度覆盖度统计，以及 3 页底稿与 4 页部分 ESRS E1 工作簿导出。
 

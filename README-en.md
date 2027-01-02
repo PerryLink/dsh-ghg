@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[中文](README.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 Offline Scope 2 electricity GHG accounting plugin for DeepSeek Harness (DSH). Ingests electricity CSVs and text-layer PDFs, calculates location-based tCO2e emissions, verifies every row, checks 12-month coverage, and exports 3-sheet workpapers and 4-sheet partial ESRS E1 packs locally.
 
@@ -87,7 +87,7 @@ See [docs/configuration.md](docs/configuration.md) for parameters, tables, and e
 ## Compatibility
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
+Node `^24.22.3 || >=26.13.1` · DSH `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -126,3 +126,4 @@ pnpm run check
 Released under the [Apache-2.0](LICENSE) license. Community plugin, not affiliated with DeepSeek.
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
